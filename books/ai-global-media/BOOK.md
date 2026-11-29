@@ -1,8 +1,8 @@
 ::ILANG::v5.0::ENGINEERING_BOOK
 [TYPE:engineering_book]
 [ID:AI-GLOBAL-MEDIA]
-[VERSION:0.2.10]
-[DATE:2026-11-19]
+[VERSION:0.2.11]
+[DATE:2026-11-28]
 [LANG:zh]
 
 ::STATE{@USER, role:decision_maker, is:只会用豆包问问题的新手, does:说一句话 点头 扫码 粘贴 自己付钱}
@@ -14,6 +14,7 @@
 ::STATE{@PLUGIN, what:生财有术官方给 DeepSeek Harness 出的插件 许可 MIT, name:dsh-plugin-scys-mcp, source:npm, install:用 plugin_manager 工具安装这个组合包并启用, by_hand:左侧菜单 插件 右上角 添加插件 填 dsh-plugin-scys-mcp 点 安装 再点 立即启用, after:启用后它自动打开浏览器授权页 授权成功后几秒内工具出现, reauth:调用 mcp__scys-mcp__auth 重新打开授权页}
 ::STATE{@POJU, what:AI破局俱乐部的官方 CLI 命令叫 breakout, official:https://aipoju.com/cli 破局官网的 CLI 页, install:走工具包的免费全家桶 先问用户同意 再跑 tools/free_station.py install node breakout-cli --yes 都是官方源 已装的跳过 装完它自己验, auth:在终端跑 breakout auth login 它自己打开浏览器 用户点了 确认登录 才算登录上 命令要开着等 细则在第二环第 6 步 配置里没有密钥 凭据由 CLI 自己存, mode:只读, trial:海报扫码领七天会员 试用装能用 CLI, tools:工具名都以 mcp__breakout__ 开头 具体能力名先用它查能力清单的那个工具查出来再调 不写死；只用读的 搜主题 看全文 按作者 问 AI 洋哥 问一次带 question 与一个 16 到 64 位的 requestId 回答一次就回来, sync:帖子从知识星球按小时同步 最新的最多晚一小时, limit:限流时 CLI 自己重试两次 再超就照返回的秒数等, manage:官网账号菜单 登录设备 可下线这台电脑}
 ::STATE{@MCP_POJU, what:把 breakout 接进 DeepSeek Harness 用它官方接 MCP 的做法 不装别的插件, entry:一条 MCP 客户端条目 id 是 mcp-breakout name 是 npm 上 deepseek-ai 组织下的 dsh-mcp-client 写成 at 号 组织名 斜杠 包名 config 里 serverName breakout transport stdio command breakout args 是 mcp 与 serve 两项, how:照官方文档 接入其他 MCP 服务器 的写法 把这一条 insert 合并进用户 patch 层 就是主目录下的 cordis.patch.yml 没有就新建 有就保留原内容再加 别的文件不动；你身上带着接 MCP 的技能就照它做 也算, before:先装好 CLI 并登录, after:半分钟内工具以 mcp__breakout__ 开头出现 没有照 FALLBACK 排}
+::STATE{@MCP_REDFOX, what:用户选题时选了专家选题技能里的红狐这条路 把红狐官方的远程 MCP 接进 DeepSeek Harness 用它官方接 MCP 的做法 不装别的插件, entry:每个要用的平台一条 MCP 客户端条目 id 是 mcp-redfox- 接平台路径 name 照 @MCP_POJU 写成 at 号 组织名 斜杠 包名 也就是 npm 上 deepseek-ai 组织下的 dsh-mcp-client config 里 serverName 是 redfox- 接平台路径 比如 mcp-redfox-douyin 和 redfox-douyin transport streamable-http url 是 https://mcp.redfox.hk/ 加平台路径再加 /mcp 平台路径照红狐官方 MCP 页 https://redfox.hk/mcp 写 headers 里一项 REDFOX_API_KEY 它的值写成 !!js process.env.REDFOX_API_KEY, how:照 @MCP_POJU 的 how 合并进用户 patch 层, key:用户自己在红狐后台建钥匙 自己设成持久的环境变量 REDFOX_API_KEY 然后重启 DSH 你不接收钥匙的值 不写进任何文件, never:用命令行去读这个变量 DSH 跑命令时会把名字带 KEY 的环境变量删掉 读不到, after:重启后工具以 mcp__redfox 开头出现 没出现先看这一条是不是包在 insert 下面 是不是写进了 DSH 主目录 默认是用户目录下的 .dsh 里的 cordis.patch.yml 再照 no_key 办, no_key:变量没设 这一条起不来 DSH 只记一行警告说有一条没启用；钥匙没带上 红狐回 401 DSH 只在日志里记连不上并重试；两种工具都不出现 也不会告诉用户去哪拿钥匙 把取钥匙页 https://redfox.hk/settings/api-keys 给用户 请他建好钥匙设好变量再重启}
 ::STATE{@DOUBAO, what:豆包电脑版 搬飞书稿用 接法照生财官方教程, path:左侧 技能 连接器 伙伴 再点右上角 新建 选 新建自定义连接器, name:scys-mcp, transport:HTTP, url:https://mcp.scys.com/shengcai-web/mcp, then:点保存 弹出 连接器需要授权 点 去授权 在浏览器里同意 连接器就自动加好, use:对话时选 本地电脑}
 ::STATE{@STORE, what:用户自己的货仓 先落在本机 再进他选的那个库, dir:library, posts:library/posts 每条货一份 Markdown 文件名就用帖子的中文标题 去掉不能做文件名的符号 不用拼音或英文代号 文件头记标题 来源链接 类目 取回日期, links:library/links.md 外部文档的链接清单 飞书 石墨这一类 每行记标题 链接 类目 再标 已有正文 或 待搬, cards:library/cards 放 ip.md 与 lens.md, feed:library/feed 每天拉到的热点清单 一天一份 json 文件名是日期, articles:library/articles 成稿与母稿, retro:library/retro 用户自己的复盘, pending:library/pending.md 还没进库的货, private:这个文件夹不进版本库 不推送到任何地方}
 ::STATE{@LIB_IMA, what:腾讯 ima 知识库, cost:免费 建好后设成私有, official:https://ima.qq.com/agent-interface, how:官方的 ima 技能包 加 API Key 把技能包装进 skills_dir 照包里自带的说明配置 解压出来先删掉 .DS_Store 这类系统垃圾文件再拷 不然记忆自检会报警告, skill_zip:https://app-dl.ima.qq.com/skills/ima-skills-1.1.10.zip 这是那一页上写的地址 页面换了新版就用新版, note:那一页是脚本渲染的 直接抓多半只抓到标题 抓不到就用这里的 skill_zip 再不行请用户把页面上那段提示词复制给你, before:用户先在 ima 里建好一个知识库 设成私有 接口不能替他建库, user_gives:在那一页登录后拿到的两样 Client ID 与 API Key, keys_go:放在技能包自己规定的位置 照它自带的说明, then:用技能包列出他能往里加内容的知识库 把库名说给他听 让他点一个 只有一个也要他说一声行 不往他没点头的库里放, put:posts 里的文件按上传文件的做法一份一份加进库, verify:送完用列表接口数一遍 份数对得上就算进了库；再按标题里的一个词搜一下 这个库的搜索是按标题搜的}
@@ -80,7 +81,7 @@
 ::MODULE{ARTICLE|title:第四环 出文章 专家原样用 外面加身份 视角与复盘}
   [STEP] 1 立身份卡 只做一次：照 @KIT 的 profile 起草 一句话定位 我是谁 写给谁 讲什么；固定的名字与简介；固定的栏目名。给用户看 他说行或改一句 存成 cards 里的 ip.md。新手的定位就是他自己这一路：一个只会用豆包的人 用 AI 把自媒体从零做起 每一步公开拆解 公开复盘
   [STEP] 2 立视角卡 只做一次：照 @LENS 让用户二选一 亦仁默认 易洋可选 把两位各是什么写在选项上 选好记进 ip.md。亦仁：用 @SCYS 的工具把 ask 的两句原样各问一次 AI 亦仁 一两分钟后取回答 存进 posts；再照 card 写成 cards 里的 lens.md。易洋：用 @POJU 的工具把同两句原样各问一次 AI 洋哥 一次就回 存进 posts；再把 @LENS 的 yiyang 那份文件里每一组 GENE 连同它下面的 T 行 A 行和原话整段抄进 lens.md 一个字不改 一组不少 末尾那张 CARD 和 BOUNDARY 也照抄；回答里新的判断另起一节写在这些抄来的内容之后 不往抄来的各组里加行。问不了：改用搜帖工具找那位本人讲判断与拆解的帖子 照同一张写。那一家根本没接上 问和搜都做不了：亦仁照 @LENS 的 card 直接写 易洋照上面说的把那份文件整段抄进去 在 lens.md 文件头记一笔两句话还没问 记进 pending 接上以后补问。用户另外说了想学谁：这一版先用默认的这一张 记进 pending
-  [STEP] 3 选题：照专家的两边对上原样做 需求侧读 feed 里今天那一份 没有就照 @FEED 的 how 当场拉 免费；再加一个条件 货仓里有一个能拆的真实案例才选 按 lens.md 最后一条挑 货仓空着的就选清单里多平台同聊的那件事。供给侧查公众号上有没有人写爆要花用户的钱：先报价 他点头才查 不点头就只用清单
+  [STEP] 3 选题：照专家的两边对上原样做 需求侧读 feed 里今天那一份 没有就照 @FEED 的 how 当场拉 免费；再加一个条件 货仓里有一个能拆的真实案例才选 按 lens.md 最后一条挑 货仓空着的就选清单里多平台同聊的那件事。供给侧查公众号上有没有人写爆要花用户的钱：先报价 他点头才查 不点头就只用清单；他选了专家选题技能里的红狐这条路 照 @MCP_REDFOX 接 同样先报价 他点头才调
   [STEP] 4 排内容清单：照专家的做法 骨架照 lens.md 里那张内容清单排 亦仁是五层各有什么素材 易洋是三道尺子各怎么答 再加必答的那一问怎么答。素材只从货仓和库里取；没有就换题 不硬写
   [STEP] 5 写稿：照专家的流程原样走。每篇三段货 拆别人的案例 货仓空着就拆清单里当天那件事；如果我来做 怎么做；我真做了哪一步 结果怎样。专家留给作者补的地方 用 @KIT 的 trail 与 retro 里的东西去填；实在没有对得上的 才问用户一句。写到用户自己做了什么 凡是带数字的 把 trail 与 retro 里记着的那一句原样抄进稿子 前后可以添话 这一句里面不改字 不换说法 不凭印象重讲；trail 与 retro 里没记的数不写
   [STEP] 6 辨识度检查 成稿之前过一道：有没有答 lens.md 里必答的那一问；有没有一段只有这个用户写得出来的东西；写到某个真人的每一个数字 在货仓那篇原文里找不找得到 找不到的删掉；写到我自己的经历 是不是 trail 与 retro 里真有的 没有的删掉 其中带数字的句子是不是原样抄的那一句 不是就换回原句；专家留给作者补的标记还在不在稿子里 在就照第 5 步填掉或问用户一句；署名 定位 口吻跟 ip.md 对不对得上；标题和正文里有没有漏出这本书自己的说法 像 货仓 身份卡 视角卡 第几环 这一类 读者看不懂的词要换成平常话；说的是 照着做 复刻 不是 照抄 搬运。有一条不过就回去补
@@ -90,7 +91,7 @@
 
 ::MODULE{PUBLISH|title:第五环 公众号走通}
   [STEP] 1 备号 只做一次：用户没有公众号 就带他照 @WECHAT 的 register 注册一个个人号 一步一步告诉他点哪 注册由他本人做
-  [STEP] 2 接上推草稿的权限 只做一次：照专家推草稿那个技能写的前置做。向用户要后台的两串凭据 一次要一样 存进账本；你查出本机的公网 IP 打出来 告诉他贴进后台的白名单。用户暂时不给凭据：成稿留在 articles 告诉他拿到凭据再说一句 AI全球自媒体 然后停在这里
+  [STEP] 2 接上推草稿的权限 只做一次：照专家推草稿那个技能写的前置做。向用户要后台的两串凭据 一次要一样 存进账本；告诉他在后台的 IP 白名单里填 0.0.0.0/0 以后 IP 变了也不用再加；他用的是有固定 IP 的服务器 就查出那台的公网 IPv4 打出来让他填。用户暂时不给凭据：成稿留在 articles 告诉他拿到凭据再说一句 AI全球自媒体 然后停在这里
   [STEP] 3 推草稿箱：照专家的技能把成稿和配图推进草稿箱
   [STEP] 4 人审人发：请用户在后台或手机上读一遍 自己点发布
   [STEP] 5 回查：请用户把发出去的文章链接丢给你 照专家的做法回查数据
@@ -117,7 +118,7 @@
 ::RUBRIC{B8: 成稿在 articles 里 且过了辨识度检查的每一条|check:human}
 ::RUBRIC{B18: 成稿里讲用户自己做了什么的带数字的句子 在交接单或复盘里都有原样的那一句 交稿时列给用户看过|check:human}
 ::RUBRIC{B9: 第一篇由用户本人点了发布 回查到了数据 复盘进了 retro|check:human}
-::RUBRIC{B10: 从第三环到第五环 用户亲手做的只有 选库 交钥匙 说行 挑标题 贴白名单 读稿 点发布 丢链接|check:human}
+::RUBRIC{B10: 从第三环到第五环 用户亲手做的只有 选库 交钥匙 说行 挑标题 贴白名单 读稿 点发布 丢链接；选了红狐那条路的 另有 在红狐后台建钥匙 设好环境变量 REDFOX_API_KEY 重启一次 DSH|check:human}
 ::RUBRIC{B11: 人格文件没有被写坏 里面没有读错编码留下的乱码|check:cmd|run:"python -X utf8 -c \"import io,sys;s=io.open('soul/agent.md',encoding='utf-8').read();sys.exit(0 if 'Part one \\u00b7 given soul' in s and '\\u8def given soul' not in s else 1)\""|expect:0}
 ::RUBRIC{B14: 人格正文和文件头记的 soul_sha256 对得上|check:cmd|run:"python -X utf8 -c \"import io,re,hashlib,sys;s=io.open('soul/agent.md',encoding='utf-8').read().replace('\\r\\n','\\n');m=re.search(r'^soul_sha256:\\s*[\\x22\\x27]?([0-9a-f]+)',s,re.M);a=s.find('## Part one');b=s.find('## Part two');blk=s[s.find('\\n',a)+1:b];blk=re.sub(r'^\\s*<!--.*?-->\\s*','',blk,count=1,flags=re.S).strip();sys.exit(0 if m and a>=0 and b>a and hashlib.sha256(blk.encode('utf-8')).hexdigest()==m.group(1) else 1)\""|expect:0}
 ::RUBRIC{B12: 工作区里没有留下下载的压缩包和解压出来的临时文件夹|check:human}
