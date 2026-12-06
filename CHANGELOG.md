@@ -1,5 +1,9 @@
 # 更新记录（每次发包同时打 tag 出 GitHub Release）
 
+## 0.3.11（2026-12-06）
+
+- 作者与版权人改为 iLang Inc.：package.json 的 author 与 LICENSE 跟随 2026-12-06 的署名决定。代码、随带的书和技能都不变。
+
 ## 0.3.10（2026-12-05）
 
 - X 账号 @ai_chuhai 2026-12-05 改名为 @ilanginc：技能第二段列的出海步骤里「关注 ai_chuhai」改成「关注 ilanginc」。旧名现在是占位小号，资料里写着去关注大号。
