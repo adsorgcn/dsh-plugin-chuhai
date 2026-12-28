@@ -10,7 +10,7 @@ iLang DSH 工具包的第一个官方插件，也能单独用。装上以后，�
 
 ## 怎么装
 
-最短的路：装好 DeepSeek Harness（0.2.1-rc.5 及以上的 0.2.x），侧栏「插件」→「添加插件」填 `dsh-plugin-chuhai`，装好说一句「自媒体出海」。命令行：`dsh plugin --profile desktop add dsh-plugin-chuhai`。
+最短的路：装好 DeepSeek Harness（0.2.1-rc.5 及以上），侧栏「插件」→「添加插件」填 `dsh-plugin-chuhai`，装好说一句「自媒体出海」。命令行：`dsh plugin --profile desktop add dsh-plugin-chuhai`。
 
 照 https://dsh.ilang.guide/ 上的三步装 iLang DSH 工具包，会顺手把这个插件装上，还多一份记忆交接（窗口关了进度还在）。
 
